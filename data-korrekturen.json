@@ -1,0 +1,6 @@
+{
+  "_anleitung": "Hier überschreibst du Angaben der Basisdaten. Länder per Kürzel (z. B. \"de\"), Parteien als \"land:partei\" (z. B. \"de:cdu\"). Erlaubte Felder für Länder: staat, regierung, koalition, parlament, letzteWahl, naechsteWahl, intro. Für Parteien: vorsitz, rolle, kurz. Datum der Änderung bei \"_stand\" eintragen.",
+  "_stand": "",
+  "laender": {},
+  "parteien": {}
+}

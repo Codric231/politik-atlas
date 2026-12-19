@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Politik-Atlas</title>
+<meta name="claude:search" content="Interaktiver Politik-Atlas als Web-App: eine Weltkarte mit Regierungssystemen, Länderprofilen und den Programmen der großen Parteien in 26 Ländern und der EU. Man kann Parteien nach Familie filtern, auf einer Links-Rechts-Achse vergleichen, einen Politik-Kompass mit Thesen ausfüllen, Grundlagen zu Wahl- und Regierungssystemen lesen, im Glossar nachschlagen und ein Quiz spielen. Gestaltet wie eine moderne politische Broschüre mit petrolfarbenem Kartenband.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b3c49">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Politik-Atlas">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d1316);--ink:light-dark(#121619,#e7ecee);--mut:light-dark(#56636a,#9aa8ae);
+  --line:light-dark(#dbe2e5,#25313a);--pan:light-dark(#f0f4f5,#141e24);
+  --field:light-dark(#0b3c49,#082b35);--fink:#eef6f7;--fmut:#a9c7cd;--land:light-dark(#1a5c6c,#134552);
+  --acc:#ff5a3c;--accink:light-dark(#c93a1f,#ff7d63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:21px}
+p{margin:0 0 1em}a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.field{background:var(--field);color:var(--fink)}.field .mut{color:var(--fmut)}
+.pan{background:var(--pan)}
+.mut{color:var(--mut)}.small{font-size:14px}
+.scroll{overflow-x:auto}
+
+/* Kopf */
+header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:var(--field);color:var(--fink);border-bottom:1px solid #ffffff22}
+.top{display:flex;align-items:center;gap:20px;max-width:1240px;margin:auto;padding:0 max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Source Serif 4",Georgia,serif;text-decoration:none;white-space:nowrap;padding:12px 0}
+.logo svg{flex:none}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav a{flex:none;text-decoration:none;padding:0 12px;min-height:56px;display:flex;align-items:center;font-weight:500;font-size:15px;color:var(--fmut);border-bottom:3px solid transparent}
+nav a:hover{color:#fff}nav a[aria-current]{color:#fff;border-color:var(--acc)}
+@media(max-width:760px){.top{flex-wrap:wrap;gap:0}.logo{padding:10px 0 2px}nav{margin-left:-12px;width:calc(100% + 12px)}nav a{min-height:44px}}
+
+/* Start */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(20px,3vw,48px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:18px;max-width:34em}
+.map svg{width:100%;height:auto;display:block}
+.map path{fill:var(--land);stroke:var(--field);stroke-width:.5}
+.map a path{stroke:var(--field);stroke-width:.6;cursor:pointer;transition:opacity .15s}
+.map a:hover path,.map a:focus path{fill:#fff}
+.map a:focus{outline:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;color:var(--fmut)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.figs{display:flex;flex-wrap:wrap;gap:12px 28px;margin:24px 0}
+.figs b{display:block;font:700 36px/1 "Source Serif 4",Georgia,serif;color:#fff}
+.figs span{font-size:14px;color:var(--fmut)}
+
+input,select,button{font:inherit;font-size:16px}
+.search{position:relative;max-width:520px}
+.search input,.inp{width:100%;min-height:48px;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.field .search input{border:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.res{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--bg);color:var(--ink);border-radius:8px;box-shadow:0 12px 32px #0004;max-height:60vh;overflow:auto;z-index:30}
+.res a{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;text-decoration:none;border-bottom:1px solid var(--line)}
+.res a:hover,.res a:focus{background:var(--pan)}
+.res small{color:var(--mut);white-space:nowrap}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.card{display:block;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px}
+a.card:hover{border-color:var(--ink)}
+.card h3{margin-bottom:6px}
+.pan .card{border-color:transparent}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.sect{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sect p{margin:0;max-width:44em}
+
+/* Spektrum */
+.spec{display:grid;gap:4px}
+.srow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.srow>span{font-size:14px;display:flex;align-items:center;gap:7px}
+.track{position:relative;min-height:22px}
+.track a{position:absolute;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--bg);text-decoration:none}
+.track a:hover,.track a:focus{transform:scale(1.5);z-index:2}
+.axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;font-size:13px;color:var(--mut)}
+.axis div{display:flex;justify-content:space-between}
+.axis div:before{content:"";position:absolute}
+@media(max-width:600px){.srow,.axis{grid-template-columns:minmax(0,1fr)}.axis>span{display:none}}
+
+/* Land */
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:900px){.facts{grid-template-columns:minmax(0,1fr)}}
+dl.kv{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px 18px;margin:0}
+dl.kv dt{color:var(--fmut);font-size:14px;padding-top:2px}dl.kv dd{margin:0}
+@media(max-width:520px){dl.kv{grid-template-columns:minmax(0,1fr);gap:0}dl.kv dd{margin-bottom:10px}}
+.crumb{font-size:14px;margin-bottom:10px}.crumb a{color:var(--fmut)}
+.systag{display:inline-flex;align-items:center;gap:8px;background:#ffffff18;border-radius:99px;padding:5px 12px;font-size:14px;margin-bottom:14px}
+.hemi svg{width:100%;height:auto;display:block}
+.hemi figcaption{font-size:14px;color:var(--fmut);margin-top:8px}
+.seats{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:10px}
+.seats span{display:inline-flex;align-items:center;gap:6px}
+.note{border-left:4px solid var(--acc);padding:10px 14px;background:var(--pan);margin:0 0 20px;font-size:15px}
+.field .note{background:#ffffff14}
+.lrrows{display:grid;gap:2px;margin-bottom:8px}
+.lrrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;align-items:center;font-size:15px;text-decoration:none;padding:5px 0;border-top:1px solid var(--line)}
+.lrrow .track{background:linear-gradient(90deg,transparent calc(50% - 1px),var(--line) 0 calc(50% + 1px),transparent 0);height:22px}
+.lrrow .track i{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%}
+.lrrow:hover b{text-decoration:underline}
+.wide .lrrow,.wide .axis{grid-template-columns:minmax(0,17em) minmax(0,1fr)}
+
+.party{border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,26px);margin-bottom:18px;scroll-margin-top:80px}
+.party.hl{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.phead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start;margin-bottom:10px}
+.phead h3{font-size:26px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:6px 0 12px}
+.pos{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:0 20px;margin:14px 0 0}
+.pos dt{font-weight:600;font-size:15px;padding:10px 0;border-top:1px solid var(--line)}
+.pos dd{margin:0;padding:10px 0;border-top:1px solid var(--line)}
+@media(max-width:600px){.pos{grid-template-columns:minmax(0,1fr)}.pos dd{border:0;padding-top:0}}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn:hover{border-color:var(--ink)}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* Filter */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
+.filters .inp{max-width:320px}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+tbody tr:hover{background:var(--pan)}
+td a{font-weight:600}
+
+/* Vergleich */
+.cmpsel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+@media(max-width:700px){.cmpsel{grid-template-columns:minmax(0,1fr)}}
+.cmpsel label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+
+.cmpgrid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 24px}
+.chead{font:700 22px/1.15 "Source Serif 4",Georgia,serif;padding-bottom:12px}
+.chead small{display:block;font:400 14px Inter,sans-serif;color:var(--mut);margin-top:4px}
+.topic{grid-column:1/-1;font:600 14px Inter,sans-serif;color:var(--mut);margin:0;padding:14px 0 6px;border-top:1px solid var(--line)}
+.cell{padding-bottom:10px}.who{display:none}
+.track.lr{height:22px;background:linear-gradient(90deg,transparent calc(50% - 1px),var(--line) 0 calc(50% + 1px),transparent 0)}
+.track.lr i{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%}
+@media(max-width:700px){.cmpgrid{grid-template-columns:minmax(0,1fr)}.chead{display:none}.who{display:block;font-weight:600;font-size:14px}}
+/* Kompass */
+.komp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(min-width:901px){.kres{position:sticky;top:76px}}
+@media(max-width:900px){.komp{grid-template-columns:minmax(0,1fr)}}
+.these{border-top:1px solid var(--line);padding:16px 0}
+.these p{font-weight:500;margin-bottom:10px}
+.ans{display:flex;flex-wrap:wrap;gap:8px}
+.ans button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ans button:hover{border-color:var(--ink)}
+.ans button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kres .bar{grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;font-size:14px}
+.kplot svg{width:100%;max-width:440px;display:block;height:auto}
+.kplot a:hover circle{stroke:var(--ink);stroke-width:2}
+a.tag{text-decoration:none}a.tag:hover{color:var(--ink);text-decoration:underline}
+.wdok,.wdnote{display:block;font-size:13px;margin-top:3px}
+.wdok{color:var(--fmut)}
+.wdnote{color:#ffd0c4;border-left:3px solid var(--acc);padding-left:8px}
+p.wdnote{color:var(--accink);font-size:14px;margin:12px 0 0}
+code{font-size:.9em;background:var(--pan);padding:1px 5px;border-radius:4px}
+/* Artikel */
+.art{max-width:760px}
+.art h3{margin-top:1.6em}
+.toc{display:flex;gap:8px;flex-wrap:nowrap;margin-bottom:24px}
+.toc a{flex:none}
+.bars{display:grid;gap:8px;margin:8px 0 28px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 2.5em;gap:12px;align-items:center;font-size:15px}
+.bar div{height:14px;border-radius:3px}
+.bar b{text-align:right}
+
+/* Glossar */
+.gl dt{font-weight:600;margin-top:16px}.gl dd{margin:2px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+
+/* Quiz */
+.quiz{max-width:720px}
+.qopts{display:grid;gap:10px;margin:18px 0}
+.qopts button{text-align:left;min-height:52px;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.qopts button:hover:not(:disabled){border-color:var(--ink)}
+.qopts .ok{border-color:#1f8a4c;background:light-dark(#e6f5ec,#123222)}
+.qopts .no{border-color:var(--acc);background:light-dark(#fff0ec,#3a1812)}
+.prog{height:8px;background:var(--pan);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--acc)}
+
+footer{font-size:14px}
+footer p{max-width:60em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="#start" aria-label="Politik-Atlas Startseite">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M2 14h24M14 1.5c-4 4-4 21 0 25M14 1.5c4 4 4 21 0 25" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="20" cy="9" r="3.4" fill="#ff5a3c"/></svg>
+      Politik-Atlas
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#start">Start</a>
+      <a href="#laender">Länder</a>
+      <a href="#parteien">Parteien</a>
+      <a href="#vergleich">Vergleich</a>
+      <a href="#kompass">Kompass</a>
+      <a href="#grundlagen">Grundlagen</a>
+      <a href="#glossar">Glossar</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main id="view"><div class="band"><p>Politik-Atlas wird geladen …</p></div></main>
+
+<footer class="band pan">
+  <div class="wrap">
+    <p><b>Datenstand: <span id="stand">Juni 2026</span>.</b> <a href="#aktualitaet">Aktualität und Abweichungen</a>. Ereignisse danach, etwa die Zwischenwahlen in den USA, die Wahlen in Brasilien, Schweden und Israel oder die Dumawahl in Russland im Herbst 2026, sind noch nicht enthalten. Regierungen und Parteivorsitze können sich seither geändert haben.</p>
+    <p>Die Parteiprogramme sind neutral formulierte Kurzfassungen und ersetzen nicht die Originalprogramme; bei jeder Partei führen Links zur offiziellen Website (wo bekannt) und zu Wikipedia. Die Links-Rechts-Einordnung ist eine Annäherung nach gängiger politikwissenschaftlicher Klassifikation (etwa Chapel Hill Expert Survey, ParlGov) und keine Bewertung. Keine Wahlempfehlung.</p>
+    <p class="mut">Weltkarte: Natural Earth (gemeinfrei) über world-atlas.</p>
+  </div>
+</footer>
+
+<script src="map.js"></script>
+<script src="data-laender.js"></script>
+<script src="data-wissen.js"></script>
+<script src="data-extra.js"></script>
+<script src="app.js"></script>
+<script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+</body>
+</html>

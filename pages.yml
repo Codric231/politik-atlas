@@ -1,0 +1,56 @@
+# Veröffentlicht den Politik-Atlas auf GitHub Pages und gleicht die Daten wöchentlich mit Wikidata ab.
+name: Veröffentlichen und Daten aktualisieren
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"   # jeden Montag 04:17 UTC
+  workflow_dispatch:        # manuell starten: Actions → dieser Workflow → „Run workflow“
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Wikidata-Abgleich
+        if: github.event_name != 'push'
+        continue-on-error: true   # fällt Wikidata aus, wird trotzdem veröffentlicht
+        run: node tools/update-wikidata.mjs
+
+      - name: Neue Daten speichern
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data-live.json tools/partei-qids.json
+          git diff --staged --quiet || (git commit -m "Wikidata-Abgleich $(date +%F)" && git push)
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

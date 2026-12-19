@@ -1,0 +1,449 @@
+{
+ "stand": "2026-12-19",
+ "quelle": "Wikidata (CC0)",
+ "laender": {
+  "de": {
+   "qid": "Q183",
+   "staat": {
+    "name": "Frank-Walter Steinmeier",
+    "qid": "Q76658",
+    "seit": "2017-03-19",
+    "amt": "Bundespräsident",
+    "partei": "SPD"
+   },
+   "regierung": {
+    "name": "Friedrich Merz",
+    "qid": "Q566257",
+    "seit": "2025-05-06",
+    "amt": "Bundeskanzler der Bundesrepublik Deutschland",
+    "partei": "CDU"
+   }
+  },
+  "fr": {
+   "qid": "Q142",
+   "staat": {
+    "name": "Emmanuel Macron",
+    "qid": "Q3052772",
+    "seit": "2017-05-14",
+    "amt": "Französischer Staatspräsident",
+    "partei": "Renaissance"
+   },
+   "regierung": {
+    "name": "Sébastien Lecornu",
+    "qid": "Q20089181",
+    "seit": "2025-09-09",
+    "amt": "Premierminister der Französischen Republik",
+    "partei": "Renaissance"
+   }
+  },
+  "gb": {
+   "qid": "Q145",
+   "staat": {
+    "name": "Charles III.",
+    "qid": "Q43274",
+    "seit": "2022-09-08",
+    "amt": "Monarch des Vereinigten Königreichs",
+    "partei": null
+   },
+   "regierung": {
+    "name": "Andy Burnham",
+    "qid": "Q269909",
+    "seit": "2026-07-20",
+    "amt": "Premierminister des Vereinigten Königreichs",
+    "partei": "Labour Party"
+   }
+  },
+  "it": {
+   "qid": "Q38",
+   "staat": {
+    "name": "Sergio Mattarella",
+    "qid": "Q3956186",
+    "seit": "2015-02-03",
+    "amt": "Präsident der Italienischen Republik",
+    "partei": "Independent"
+   },
+   "regierung": {
+    "name": "Giorgia Meloni",
+    "qid": "Q451791",
+    "seit": "2022-10-22",
+    "amt": "Italienischer Ministerpräsident",
+    "partei": "Fratelli d’Italia"
+   }
+  },
+  "es": {
+   "qid": "Q29",
+   "staat": {
+    "name": "Felipe VI.",
+    "qid": "Q191045",
+    "seit": "2014-06-19",
+    "amt": "Monarch von Spanien",
+    "partei": null
+   },
+   "regierung": {
+    "name": "Pedro Sánchez",
+    "qid": "Q6070218",
+    "seit": "2018-06-02",
+    "amt": "Ministerpräsident von Spanien",
+    "partei": "Spanische Sozialistische Arbeiter Partei"
+   }
+  },
+  "pl": {
+   "qid": "Q36",
+   "staat": {
+    "name": "Karol Nawrocki",
+    "qid": "Q17704749",
+    "seit": "2025-08-06",
+    "amt": "Staatspräsident von Polen",
+    "partei": "Independent"
+   },
+   "regierung": {
+    "name": "Donald Tusk",
+    "qid": "Q946",
+    "seit": "2023-12-13",
+    "amt": "Ministerpräsident Polens",
+    "partei": "Bürgerkoalition"
+   }
+  },
+  "us": {
+   "qid": "Q30",
+   "staat": {
+    "name": "Donald Trump",
+    "qid": "Q22686",
+    "seit": "2025-01-20",
+    "amt": "Präsident der Vereinigten Staaten",
+    "partei": "GOP"
+   },
+   "regierung": {
+    "name": "Donald Trump",
+    "qid": "Q22686",
+    "seit": "2025-01-20",
+    "amt": "Präsident der Vereinigten Staaten",
+    "partei": "GOP"
+   }
+  },
+  "ca": {
+   "qid": "Q16",
+   "staat": {
+    "name": "Charles III.",
+    "qid": "Q43274",
+    "seit": "2022-09-08",
+    "amt": "Monarch von Kanada",
+    "partei": null
+   },
+   "regierung": {
+    "name": "Mark Carney",
+    "qid": "Q192533",
+    "seit": "2025-03-14",
+    "amt": "Kanadischer Premierminister",
+    "partei": "Liberale Partei Kanadas"
+   }
+  },
+  "mx": {
+   "qid": "Q96",
+   "staat": {
+    "name": "Claudia Sheinbaum",
+    "qid": "Q5771800",
+    "seit": "2024-10-01",
+    "amt": "Präsident Mexikos",
+    "partei": "Morena"
+   },
+   "regierung": {
+    "name": "Claudia Sheinbaum",
+    "qid": "Q5771800",
+    "seit": "2024-09-30",
+    "amt": "Präsident Mexikos",
+    "partei": "Morena"
+   }
+  },
+  "br": {
+   "qid": "Q155",
+   "staat": {
+    "name": "Luiz Inácio Lula da Silva",
+    "qid": "Q37181",
+    "seit": "2023-01-01",
+    "amt": "Präsident von Brasilien",
+    "partei": "Partido dos Trabalhadores"
+   },
+   "regierung": {
+    "name": "Luiz Inácio Lula da Silva",
+    "qid": "Q37181",
+    "seit": "2023-01-01",
+    "amt": "Präsident von Brasilien",
+    "partei": "Partido dos Trabalhadores"
+   }
+  },
+  "ar": {
+   "qid": "Q414",
+   "staat": {
+    "name": "Javier Milei",
+    "qid": "Q52395487",
+    "seit": "2023-12-10",
+    "amt": "Präsident von Argentinien",
+    "partei": "La Libertad Avanza"
+   },
+   "regierung": {
+    "name": "Javier Milei",
+    "qid": "Q52395487",
+    "seit": "2023-12-10",
+    "amt": "Präsident von Argentinien",
+    "partei": "La Libertad Avanza"
+   }
+  },
+  "in": {
+   "qid": "Q668",
+   "staat": {
+    "name": "Draupadi Murmu",
+    "qid": "Q19901232",
+    "seit": "2022-07-25",
+    "amt": "Präsident von Indien",
+    "partei": "BJP"
+   },
+   "regierung": {
+    "name": "Narendra Modi",
+    "qid": "Q1058",
+    "seit": "2014-05-26",
+    "amt": "Premierminister Indiens",
+    "partei": "BJP"
+   }
+  },
+  "cn": {
+   "qid": "Q148",
+   "staat": {
+    "name": "Xi Jinping",
+    "qid": "Q15031",
+    "seit": "2013-03-14",
+    "amt": "Staatspräsident der Volksrepublik China",
+    "partei": "CPC"
+   },
+   "regierung": {
+    "name": "Li Qiang",
+    "qid": "Q4414390",
+    "seit": "2023-03-11",
+    "amt": "Ministerpräsident der Volksrepublik China",
+    "partei": "CPC"
+   }
+  },
+  "jp": {
+   "qid": "Q17",
+   "staat": {
+    "name": "Naruhito",
+    "qid": "Q217096",
+    "seit": "2019-05-01",
+    "amt": "Tennō",
+    "partei": null
+   },
+   "regierung": {
+    "name": "Sanae Takaichi",
+    "qid": "Q1705028",
+    "seit": "2025-10-21",
+    "amt": "Premierminister von Japan",
+    "partei": "LDP"
+   }
+  },
+  "kr": {
+   "qid": "Q884",
+   "staat": {
+    "name": "Lee Jae-myung",
+    "qid": "Q12612463",
+    "seit": "2025-06-04",
+    "amt": "Präsident der Republik Korea",
+    "partei": "Demokratische Partei"
+   },
+   "regierung": {
+    "name": "Han Seong-sook",
+    "qid": "Q55082182",
+    "seit": "2026-07-01",
+    "amt": null,
+    "partei": "Independent"
+   }
+  },
+  "id": {
+   "qid": "Q252",
+   "staat": {
+    "name": "Prabowo Subianto",
+    "qid": "Q2107268",
+    "seit": "2024-10-20",
+    "amt": "Präsident Indonesiens",
+    "partei": "Partei der Bewegung „Großes Indonesien”"
+   },
+   "regierung": {
+    "name": "Prabowo Subianto",
+    "qid": "Q2107268",
+    "seit": null,
+    "amt": "Präsident Indonesiens",
+    "partei": "Partei der Bewegung „Großes Indonesien”"
+   }
+  },
+  "ru": {
+   "qid": "Q159",
+   "staat": {
+    "name": "Wladimir Wladimirowitsch Putin",
+    "qid": "Q7747",
+    "seit": "2012-05-07",
+    "amt": "Präsident Russlands",
+    "partei": null
+   },
+   "regierung": {
+    "name": "Michail Wladimirowitsch Mischustin",
+    "qid": "Q4298520",
+    "seit": "2020-01-16",
+    "amt": "Ministerpräsident von Russland",
+    "partei": null
+   }
+  },
+  "tr": {
+   "qid": "Q43",
+   "staat": {
+    "name": "Recep Tayyip Erdoğan",
+    "qid": "Q39259",
+    "seit": "2014-08-28",
+    "amt": "Präsident der Republik Türkei",
+    "partei": "JDP"
+   },
+   "regierung": {
+    "name": "Recep Tayyip Erdoğan",
+    "qid": "Q39259",
+    "seit": "2018-06-24",
+    "amt": "Präsident der Republik Türkei",
+    "partei": "JDP"
+   }
+  },
+  "za": {
+   "qid": "Q258",
+   "staat": {
+    "name": "Cyril Ramaphosa",
+    "qid": "Q1148669",
+    "seit": "2018-02-15",
+    "amt": "Präsident der Republik Südafrika",
+    "partei": "African National Congress"
+   },
+   "regierung": {
+    "name": "Cyril Ramaphosa",
+    "qid": "Q1148669",
+    "seit": "2018-02-15",
+    "amt": "Präsident der Republik Südafrika",
+    "partei": "African National Congress"
+   }
+  },
+  "au": {
+   "qid": "Q408",
+   "staat": {
+    "name": "Charles III.",
+    "qid": "Q43274",
+    "seit": "2022-09-08",
+    "amt": "Monarch von Australien",
+    "partei": null
+   },
+   "regierung": {
+    "name": "Anthony Albanese",
+    "qid": "Q335697",
+    "seit": "2022-05-23",
+    "amt": "Premierminister von Australien",
+    "partei": "ALP"
+   }
+  },
+  "nl": {
+   "qid": "Q55",
+   "staat": {
+    "name": "Willem-Alexander",
+    "qid": "Q154952",
+    "seit": "2013-04-30",
+    "amt": "König der Niederlande",
+    "partei": null
+   },
+   "regierung": {
+    "name": "Rob Jetten",
+    "qid": "Q28860866",
+    "seit": "2026-02-23",
+    "amt": "Ministerpräsident der Niederlande",
+    "partei": "Democraten 66"
+   }
+  },
+  "se": {
+   "qid": "Q34",
+   "staat": {
+    "name": "Carl XVI. Gustaf",
+    "qid": "Q45068",
+    "seit": "1973-09-15",
+    "amt": "König von Schweden",
+    "partei": null
+   },
+   "regierung": {
+    "name": "Ulf Kristersson",
+    "qid": "Q1780398",
+    "seit": "2022-10-18",
+    "amt": "Ministerpräsident von Schweden",
+    "partei": "Moderata samlingspartiet"
+   }
+  },
+  "hu": {
+   "qid": "Q28",
+   "staat": {
+    "name": "András Baka",
+    "qid": "Q788903",
+    "seit": "2026-08-19",
+    "amt": "Präsident von Ungarn",
+    "partei": "Ungarisches Demokratisches Forum"
+   },
+   "regierung": {
+    "name": "Péter Magyar",
+    "qid": "Q124488292",
+    "seit": "2026-05-09",
+    "amt": "Ministerpräsident Ungarns",
+    "partei": "Partei für Freiheit und Respekt"
+   }
+  },
+  "ng": {
+   "qid": "Q1033",
+   "staat": {
+    "name": "Bola Tinubu",
+    "qid": "Q3510872",
+    "seit": "2023-05-29",
+    "amt": "Präsident von Nigeria",
+    "partei": "APC"
+   },
+   "regierung": {
+    "name": "Bola Tinubu",
+    "qid": "Q3510872",
+    "seit": "2023-05-29",
+    "amt": "Präsident von Nigeria",
+    "partei": "APC"
+   }
+  },
+  "il": {
+   "qid": "Q801",
+   "staat": {
+    "name": "Jitzchak Herzog",
+    "qid": "Q983258",
+    "seit": "2021-07-07",
+    "amt": "Staatspräsident von Israel",
+    "partei": null
+   },
+   "regierung": {
+    "name": "Gadi Eisenkot",
+    "qid": "Q796885",
+    "seit": "2026-12-10",
+    "amt": "Ministerpräsident von Israel",
+    "partei": "Jaschar (Partei)"
+   }
+  },
+  "ir": {
+   "qid": "Q794",
+   "staat": {
+    "name": "Modschtaba Chamenei",
+    "qid": "Q2919350",
+    "seit": "2026-03-08",
+    "amt": "Revolutionsführer",
+    "partei": "Independent"
+   },
+   "regierung": {
+    "name": "Massud Peseschkian",
+    "qid": "Q5933752",
+    "seit": "2024-07-28",
+    "amt": null,
+    "partei": "Independent"
+   }
+  }
+ },
+ "parteien": {}
+}
