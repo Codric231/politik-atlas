@@ -1,7 +1,7 @@
 /* Politik-Atlas – Service Worker: App offline nutzbar, Daten immer möglichst frisch */
-const VERSION = "pa-v4";
+const VERSION = "pa-v5";
 const SHELL = ["./", "index.html", "app.js", "map.js", "data-laender.js", "data-wissen.js", "data-extra.js",
-  "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
+  "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png"];
 const FRESH = ["data-live.json", "data-korrekturen.json"];
 
 self.addEventListener("install", e => {
